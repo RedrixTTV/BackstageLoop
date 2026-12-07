@@ -88,6 +88,12 @@ namespace BackstageLoop
             mirror.Equalizer.Enabled = settings.EqEnabled;
             mirror.SetVolume(settings.Volume);
             mirror.SetMuted(settings.Muted);
+            // If the app ever crashes while it has the headset muted, give the sound back on the way out.
+            App.EmergencyRelease = () =>
+            {
+                string? muted = settings.MutedDeviceId;
+                if (muted != null) EndpointMute.SetMuted(muted, false);
+            };
             mirror.Faulted += message => Dispatcher.BeginInvoke(new Action(() => OnMirrorFault(message)));
 
             watchdog.Tick += (_, _) => Watchdog();

@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Windows;
@@ -10,6 +11,9 @@ namespace BackstageLoop
     {
         private const string MutexName = "BackstageLoop.SingleInstance";
         private const string ShowEventName = "BackstageLoop.ShowWindow";
+
+        /// <summary>Set by the main window: unmutes the headset if BackstageLoop crashes in "Soundbar only".</summary>
+        public static Action? EmergencyRelease;
 
         private Mutex? instanceMutex;
         private EventWaitHandle? showEvent;
@@ -31,6 +35,17 @@ namespace BackstageLoop
                 Shutdown();
                 return;
             }
+
+            DispatcherUnhandledException += (_, args) =>
+            {
+                Log(args.Exception);
+                args.Handled = true; // keep running: a UI glitch must not stop the soundbar or leave the headset muted
+            };
+            AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+            {
+                if (args.ExceptionObject is Exception ex) Log(ex);
+                try { EmergencyRelease?.Invoke(); } catch { /* best effort */ }
+            };
 
             showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName);
 
@@ -55,6 +70,20 @@ namespace BackstageLoop
             })
             { IsBackground = true, Name = "ShowWindowListener" };
             listener.Start();
+        }
+
+        /// <summary>Records an error the app recovered from, in %LocalAppData%\BackstageLoop\errors.log.</summary>
+        public static void LogError(Exception ex) => Log(ex);
+
+        private static void Log(Exception ex)
+        {
+            try
+            {
+                Directory.CreateDirectory(AppSettings.Folder);
+                File.AppendAllText(Path.Combine(AppSettings.Folder, "errors.log"),
+                    $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] v{BackstageLoop.MainWindow.AppVersion} {ex}\r\n\r\n");
+            }
+            catch { /* nowhere to write */ }
         }
 
         protected override void OnExit(ExitEventArgs e)

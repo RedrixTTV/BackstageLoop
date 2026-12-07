@@ -10,6 +10,7 @@ BackstageLoop was called Creative Stage Arc up to version 1.3.0. Its version num
 - "Soundbar only" safety check: if muting the headset also silences the copy for the soundbar on your PC, BackstageLoop still switches back to Both. It now tells this from each app's own audio level on the headset instead of from the Windows media session, so it also works for games and apps without media controls.
 - The portable `BackstageLoop-<version>.exe` needs no files next to it: the icon is built into the exe.
 - Settings has an About card with links to the website, the source code and Buy me a coffee.
+- If something in the window goes wrong, BackstageLoop writes it to `%LocalAppData%\BackstageLoop\errors.log` and keeps running instead of closing. If it ever does crash in "Soundbar only", it unmutes the headset on the way out.
 - New project home: <https://github.com/RedrixTTV/BackstageLoop>, with a website at <https://redrixttv.github.io/BackstageLoop/>. GitHub Actions builds every release (installer, portable exe and source zip), ready for SignPath code signing. MIT licence, with third-party notices.
 
 ## 1.2.0 (Creative Stage Arc)

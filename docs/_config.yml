@@ -18,6 +18,8 @@ defaults:
       title: "BackstageLoop Guide - switch between headset and soundbar, play audio on both, soundbar EQ"
       description: "Complete guide to BackstageLoop: setting up a soundbar or second audio device, Headset / Both / Soundbar modes, the tray menu, equalizer, settings, upgrading from Creative Stage Arc and troubleshooting."
       image: /social-preview.png
+  # docs/sitemap.xml is written by hand (jekyll-sitemap leaves an existing one alone), so the sitemap is
+  # there however the site is built: https://redrixttv.github.io/BackstageLoop/sitemap.xml
   - scope: { path: "googleb42c13587769a7fe.html" }
     values:
       sitemap: false
