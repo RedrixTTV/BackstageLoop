@@ -1,0 +1,367 @@
+<Window x:Class="BackstageLoop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:BackstageLoop.Ui"
+        xmlns:shell="clr-namespace:BackstageLoop.Shell"
+        Title="BackstageLoop"
+        Width="1000" Height="700" MinWidth="780" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BgBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        FontFamily="{DynamicResource AppFont}" FontSize="14"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <Grid x:Name="Root">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="248"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= Sidebar ================= -->
+        <Border Background="{DynamicResource NavBgBrush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="8,16,8,12" LastChildFill="True">
+
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10,4,10,20">
+                    <Border Width="36" Height="36" CornerRadius="{DynamicResource Radius}" Background="{DynamicResource BrandBrush}"
+                            TextElement.Foreground="White">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource AccentColor}" Opacity="0.35" BlurRadius="14" ShadowDepth="4" Direction="270"/>
+                        </Border.Effect>
+                        <Viewbox Width="30" Height="30"><Canvas Width="32" Height="32">
+  <Path Data="M10.6,4 H21.4 A2.2,2.2 0 0 1 23.6,6.2 V20.8 A2.2,2.2 0 0 1 21.4,23 H10.6 A2.2,2.2 0 0 1 8.4,20.8 V6.2 A2.2,2.2 0 0 1 10.6,4 Z" Style="{StaticResource IconStroke}" StrokeThickness="1.7"/>
+  <Path Data="M11.2,11.8 A4.8,4.8 0 1 0 20.8,11.8 A4.8,4.8 0 1 0 11.2,11.8 Z" Style="{StaticResource IconStroke}" StrokeThickness="1.7"/>
+  <Path Data="M13.1,11.8 A2.9,2.9 0 1 0 18.9,11.8 A2.9,2.9 0 1 0 13.1,11.8 Z" Style="{StaticResource IconStroke}" StrokeThickness="1.3"/>
+  <Path Data="M15,11.8 A1,1 0 1 0 17,11.8 A1,1 0 1 0 15,11.8 Z" Style="{StaticResource IconFill}"/>
+  <Path Data="M12.8,19.6 A3.2,1.4 0 1 0 19.2,19.6 A3.2,1.4 0 1 0 12.8,19.6 Z" Style="{StaticResource IconStroke}" StrokeThickness="1.3"/>
+  <Path Data="M7.5 27h17" Style="{StaticResource IconStroke}" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+</Canvas></Viewbox>
+                    </Border>
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="BackstageLoop" FontFamily="{DynamicResource DisplayFont}" FontWeight="SemiBold" FontSize="15"/>
+                        <TextBlock Text="Headset &amp; soundbar switch" Foreground="{DynamicResource Text3Brush}" FontSize="12" LineHeight="14"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <RadioButton x:Name="NavMirror" DockPanel.Dock="Top" Style="{StaticResource NavItem}" IsChecked="True">
+                    <StackPanel Orientation="Horizontal">
+                        <Viewbox Width="18" Height="18"><Canvas Width="20" Height="20">
+  <Path Data="M3 8v4h3l4 3.5v-11L6 8H3z" Style="{StaticResource IconStroke}" StrokeThickness="1.4" StrokeLineJoin="Round"/>
+  <Path Data="M13 7.5a3.5 3.5 0 0 1 0 5M15.2 5.3a6.6 6.6 0 0 1 0 9.4" Style="{StaticResource IconStroke}" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+</Canvas></Viewbox>
+                        <TextBlock Text="Mirror" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton x:Name="NavEq" DockPanel.Dock="Top" Style="{StaticResource NavItem}">
+                    <StackPanel Orientation="Horizontal">
+                        <Viewbox Width="18" Height="18"><Canvas Width="20" Height="20">
+  <Path Data="M5 3v14M10 3v14M15 3v14" Style="{StaticResource IconStroke}" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+  <Path Data="M4,11 H6 A1,1 0 0 1 7,12 V12.4 A1,1 0 0 1 6,13.4 H4 A1,1 0 0 1 3,12.4 V12 A1,1 0 0 1 4,11 Z" Style="{StaticResource IconFill}"/>
+  <Path Data="M9,6 H11 A1,1 0 0 1 12,7 V7.4 A1,1 0 0 1 11,8.4 H9 A1,1 0 0 1 8,7.4 V7 A1,1 0 0 1 9,6 Z" Style="{StaticResource IconFill}"/>
+  <Path Data="M14,9 H16 A1,1 0 0 1 17,10 V10.4 A1,1 0 0 1 16,11.4 H14 A1,1 0 0 1 13,10.4 V10 A1,1 0 0 1 14,9 Z" Style="{StaticResource IconFill}"/>
+</Canvas></Viewbox>
+                        <TextBlock Text="Equalizer" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton x:Name="NavSettings" DockPanel.Dock="Top" Style="{StaticResource NavItem}">
+                    <StackPanel Orientation="Horizontal">
+                        <Viewbox Width="18" Height="18"><Canvas Width="20" Height="20">
+  <Path Data="M7.4,10 A2.6,2.6 0 1 0 12.6,10 A2.6,2.6 0 1 0 7.4,10 Z" Style="{StaticResource IconStroke}" StrokeThickness="1.4"/>
+  <Path Data="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4" Style="{StaticResource IconStroke}" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+</Canvas></Viewbox>
+                        <TextBlock Text="Settings" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </RadioButton>
+
+                <DockPanel DockPanel.Dock="Bottom" Margin="12,10" TextElement.Foreground="{DynamicResource Text3Brush}" TextElement.FontSize="12">
+                    <ui:StatusDot x:Name="NavDot" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                    <Border DockPanel.Dock="Right" Padding="8,1" CornerRadius="10" Background="{DynamicResource ControlBrush}" VerticalAlignment="Center">
+                        <TextBlock x:Name="NavVersion" FontSize="11" Foreground="{DynamicResource Text3Brush}"/>
+                    </Border>
+                    <TextBlock x:Name="NavStatus" Text="Stopped" Margin="8,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+
+                <Border/>
+            </DockPanel>
+        </Border>
+
+        <!-- ================= Content ================= -->
+        <ScrollViewer x:Name="ContentScroll" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <Grid Margin="36,28,36,36">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="980"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- ============ Mirror ============ -->
+                <StackPanel x:Name="PageMirror">
+                    <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
+                    <StackPanel Margin="0,0,0,20">
+                        <TextBlock Text="Mirror" Style="{StaticResource PageTitle}"/>
+                        <TextBlock Text="Switch between your headset and soundbar, or play on both at once, without Windows sound settings." Style="{StaticResource PageLead}" TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <!-- Hero -->
+                    <Border Style="{StaticResource Card}" Background="{DynamicResource HeroBrush}" Padding="28,24">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                <Border x:Name="StatusPill" HorizontalAlignment="Left" Height="26" Padding="12,0" CornerRadius="13"
+                                        Background="{DynamicResource ControlBrush}">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <ui:StatusDot x:Name="PillDot" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="StatusText" Text="Stopped" Margin="8,0,0,0" FontSize="12" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource Text2Brush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock x:Name="HeroTitle" Text="Mirroring is off" Margin="0,12,0,2" FontFamily="{DynamicResource DisplayFont}"
+                                           FontWeight="SemiBold" FontSize="20" LineHeight="28" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="HeroSub" Text="Turn it on to send your headset audio to the soundbar."
+                                           Foreground="{DynamicResource Text2Brush}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <Border Grid.Column="1" VerticalAlignment="Center" Padding="3" CornerRadius="{DynamicResource Radius}"
+                                    Background="{DynamicResource SegmentedBgBrush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton x:Name="SegHeadset" Tag="Headset" Style="{StaticResource Segment}" ToolTip="Headset only (mirroring off)"
+                                                 AutomationProperties.Name="Headset">
+                                        <StackPanel>
+                                            <Viewbox Width="22" Height="22"><Canvas Width="20" Height="20">
+  <Path Data="M3.5 12V10a6.5 6.5 0 0 1 13 0v2" Style="{StaticResource IconStroke}" StrokeThickness="1.5"/>
+  <Path Data="M4.2,11 H5 A1.4,1.4 0 0 1 6.4,12.4 V15.1 A1.4,1.4 0 0 1 5,16.5 H4.2 A1.4,1.4 0 0 1 2.8,15.1 V12.4 A1.4,1.4 0 0 1 4.2,11 Z" Style="{StaticResource IconStroke}" StrokeThickness="1.5"/>
+  <Path Data="M15,11 H15.8 A1.4,1.4 0 0 1 17.2,12.4 V15.1 A1.4,1.4 0 0 1 15.8,16.5 H15 A1.4,1.4 0 0 1 13.6,15.1 V12.4 A1.4,1.4 0 0 1 15,11 Z" Style="{StaticResource IconStroke}" StrokeThickness="1.5"/>
+</Canvas></Viewbox>
+                                            <TextBlock Text="Headset" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </RadioButton>
+                                    <RadioButton x:Name="SegBoth" Tag="Both" Style="{StaticResource Segment}" Margin="2,0" ToolTip="Headset and soundbar together"
+                                                 AutomationProperties.Name="Both">
+                                        <StackPanel>
+                                            <Viewbox Width="22" Height="22"><Canvas Width="20" Height="20">
+  <Path Data="M2 11V9.5a4.5 4.5 0 0 1 9 0V11" Style="{StaticResource IconStroke}" StrokeThickness="1.4"/>
+  <Path Data="M2.5,10.5 H3.1 A1,1 0 0 1 4.1,11.5 V13.5 A1,1 0 0 1 3.1,14.5 H2.5 A1,1 0 0 1 1.5,13.5 V11.5 A1,1 0 0 1 2.5,10.5 Z" Style="{StaticResource IconStroke}" StrokeThickness="1.4"/>
+  <Path Data="M9.9,10.5 H10.5 A1,1 0 0 1 11.5,11.5 V13.5 A1,1 0 0 1 10.5,14.5 H9.9 A1,1 0 0 1 8.9,13.5 V11.5 A1,1 0 0 1 9.9,10.5 Z" Style="{StaticResource IconStroke}" StrokeThickness="1.4"/>
+  <Path Data="M14.2,4 H17.3 A1.2,1.2 0 0 1 18.5,5.2 V14.8 A1.2,1.2 0 0 1 17.3,16 H14.2 A1.2,1.2 0 0 1 13,14.8 V5.2 A1.2,1.2 0 0 1 14.2,4 Z" Style="{StaticResource IconStroke}" StrokeThickness="1.4"/>
+  <Path Data="M14.05,9 A1.7,1.7 0 1 0 17.45,9 A1.7,1.7 0 1 0 14.05,9 Z" Style="{StaticResource IconStroke}" StrokeThickness="1.3"/>
+</Canvas></Viewbox>
+                                            <TextBlock Text="Both" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </RadioButton>
+                                    <RadioButton x:Name="SegSoundbar" Tag="Soundbar" Style="{StaticResource Segment}" ToolTip="Soundbar only (mutes the headset)"
+                                                 AutomationProperties.Name="Soundbar">
+                                        <StackPanel>
+                                            <Viewbox Width="22" Height="22"><Canvas Width="20" Height="20">
+  <Path Data="M6.6,2.5 H13.4 A1.6,1.6 0 0 1 15,4.1 V15.9 A1.6,1.6 0 0 1 13.4,17.5 H6.6 A1.6,1.6 0 0 1 5,15.9 V4.1 A1.6,1.6 0 0 1 6.6,2.5 Z" Style="{StaticResource IconStroke}" StrokeThickness="1.5"/>
+  <Path Data="M6.8,8.5 A3.2,3.2 0 1 0 13.2,8.5 A3.2,3.2 0 1 0 6.8,8.5 Z" Style="{StaticResource IconStroke}" StrokeThickness="1.4"/>
+  <Path Data="M9.1,8.5 A0.9,0.9 0 1 0 10.9,8.5 A0.9,0.9 0 1 0 9.1,8.5 Z" Style="{StaticResource IconFill}"/>
+  <Path Data="M7.7,14.4 A2.3,1 0 1 0 12.3,14.4 A2.3,1 0 1 0 7.7,14.4 Z" Style="{StaticResource IconStroke}" StrokeThickness="1.2"/>
+</Canvas></Viewbox>
+                                            <TextBlock Text="Soundbar" Margin="0,4,0,0" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </RadioButton>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Error / notice bar -->
+                    <Border x:Name="ErrorBar" Visibility="Collapsed" Margin="0,12,0,0" Padding="16,12" CornerRadius="{DynamicResource Radius}"
+                            Background="{DynamicResource DangerBgBrush}" BorderBrush="{DynamicResource DangerBorderBrush}" BorderThickness="1">
+                        <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap"/>
+                    </Border>
+
+                    <!-- Two cards side by side (stacked when the window is narrow) -->
+                    <Grid x:Name="CardsGrid" Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Route -->
+                        <Border x:Name="RouteCard" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,14">
+                                    <Button x:Name="RefreshBtn" DockPanel.Dock="Right" Style="{StaticResource GhostButton}" ToolTip="Rescan devices">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Viewbox Width="14" Height="14"><Canvas Width="20" Height="20">
+  <Path Data="M15.5 8A6 6 0 1 0 16 11" Style="{StaticResource IconStroke}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+  <Path Data="M16 3.5V8h-4.5" Style="{StaticResource IconStroke}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+</Canvas></Viewbox>
+                                            <TextBlock Text="Rescan" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <TextBlock Text="Route" Style="{StaticResource CardTitle}"/>
+                                </DockPanel>
+
+                                <TextBlock Text="Listen to" Foreground="{DynamicResource Text2Brush}" FontSize="12" FontWeight="SemiBold"/>
+                                <ComboBox x:Name="SourceSel" Style="{StaticResource AppCombo}" Margin="0,6,0,0" AutomationProperties.Name="Listen to"/>
+                                <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,0"
+                                           Text="Your headset (or its DAC). &quot;Windows default&quot; follows whatever output Windows is set to."/>
+
+                                <Border Padding="0,8" HorizontalAlignment="Center" TextElement.Foreground="{DynamicResource AccentBrush}">
+                                    <Viewbox Width="20" Height="20"><Canvas Width="20" Height="20">
+  <Path Data="M10 3v13M5 11l5 5 5-5" Style="{StaticResource IconStroke}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+</Canvas></Viewbox>
+                                </Border>
+
+                                <TextBlock Text="Send to" Foreground="{DynamicResource Text2Brush}" FontSize="12" FontWeight="SemiBold"/>
+                                <ComboBox x:Name="TargetSel" Style="{StaticResource AppCombo}" Margin="0,6,0,0" AutomationProperties.Name="Send to"/>
+                                <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,0" TextWrapping="Wrap"
+                                           Text="Your soundbar or speakers. Any playback device works: USB, optical through a DAC, HDMI or monitor audio, Bluetooth."/>
+
+                                <Border x:Name="MeterTrack" Height="6" Margin="0,18,0,0" CornerRadius="3" Background="{DynamicResource ControlBrush}"
+                                        ToolTip="Soundbar signal level" ClipToBounds="True">
+                                    <Border x:Name="MeterFill" HorizontalAlignment="Left" Width="0" CornerRadius="3" Background="{DynamicResource MeterBrush}"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Volume + tray tip -->
+                        <Border x:Name="VolumeCard" Grid.Column="2" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Soundbar volume" Style="{StaticResource CardTitle}" HorizontalAlignment="Left" Margin="0,0,0,14"/>
+                                <DockPanel Margin="0,0,0,8">
+                                    <Button x:Name="MuteBtn" DockPanel.Dock="Left" Style="{StaticResource IconButton}" ToolTip="Mute soundbar">
+                                        <Viewbox Width="18" Height="18"><Canvas Width="20" Height="20">
+  <Path Data="M3 8v4h3l4 3.5v-11L6 8H3z" Style="{StaticResource IconStroke}" StrokeThickness="1.4" StrokeLineJoin="Round"/>
+  <Path Data="M13 7.5a3.5 3.5 0 0 1 0 5M15.2 5.3a6.6 6.6 0 0 1 0 9.4" x:Name="VolWaves" Style="{StaticResource IconStroke}" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+  <Path Data="M13 7.5l4.5 5M17.5 7.5l-4.5 5" x:Name="VolCross" Style="{StaticResource IconStroke}" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+</Canvas></Viewbox>
+                                    </Button>
+                                    <TextBlock x:Name="VolumeVal" DockPanel.Dock="Right" Text="100%" MinWidth="48" TextAlignment="Right"
+                                               Foreground="{DynamicResource Text2Brush}" VerticalAlignment="Center"/>
+                                    <Slider x:Name="VolumeSlider" Style="{StaticResource AppSlider}" Margin="12,0" VerticalAlignment="Center"
+                                            Minimum="0" Maximum="100" SmallChange="1" LargeChange="10" TickFrequency="1" IsSnapToTickEnabled="True"
+                                            AutomationProperties.Name="Soundbar volume"/>
+                                </DockPanel>
+                                <TextBlock Style="{StaticResource Hint}" Text="Changes only the soundbar's copy. Your headset volume stays as it is."/>
+
+                                <Border Height="1" Margin="-20,18" Background="{DynamicResource StrokeBrush}"/>
+
+                                <TextBlock Text="Switch from the tray" Style="{StaticResource CardTitle}" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+                                <TextBlock Style="{StaticResource Hint}" TextWrapping="Wrap"
+                                           Text="Right-click the BackstageLoop icon in the notification area to change between Headset, Both and Soundbar without opening this window."/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+
+                <!-- ============ Equalizer ============ -->
+                <StackPanel x:Name="PageEq" Visibility="Collapsed">
+                    <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
+                    <StackPanel Margin="0,0,0,20">
+                        <TextBlock Text="Equalizer" Style="{StaticResource PageTitle}"/>
+                        <TextBlock Text="Shapes the sound sent to the soundbar only. Your headset is left untouched." Style="{StaticResource PageLead}"/>
+                    </StackPanel>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,14">
+                                <CheckBox x:Name="EqToggle" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="12,0,0,0"
+                                          AutomationProperties.Name="Equalizer on"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="10-band equalizer" FontWeight="SemiBold"/>
+                                    <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,0" Text="Boosts are balanced automatically so loud tracks don't distort."/>
+                                </StackPanel>
+                            </DockPanel>
+
+                            <WrapPanel x:Name="PresetChips" Margin="0,0,0,14"/>
+
+                            <Border x:Name="EqArea" CornerRadius="{DynamicResource Radius}" Background="{DynamicResource EqGridBrush}" Padding="8,16,8,12">
+                                <UniformGrid x:Name="EqBands" Columns="10" Rows="1"/>
+                            </Border>
+
+                            <DockPanel Margin="0,16,0,0">
+                                <Button x:Name="EqReset" DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="Reset to flat" Margin="12,0,0,0"/>
+                                <TextBlock Style="{StaticResource Hint}" VerticalAlignment="Center"
+                                           Text="±12 dB per band · your soundbar's own bass and treble settings still apply on top"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- ============ Settings ============ -->
+                <StackPanel x:Name="PageSettings" Visibility="Collapsed">
+                    <StackPanel.RenderTransform><TranslateTransform/></StackPanel.RenderTransform>
+                    <StackPanel Margin="0,0,0,20">
+                        <TextBlock Text="Settings" Style="{StaticResource PageTitle}"/>
+                        <TextBlock Text="How BackstageLoop starts and runs." Style="{StaticResource PageLead}"/>
+                    </StackPanel>
+
+                    <Border Style="{StaticResource Card}" Padding="20,4">
+                        <StackPanel>
+                            <Border BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,0,1" MinHeight="68" Padding="0,12">
+                                <DockPanel>
+                                    <CheckBox x:Name="SetStartup" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="24,0,0,0"
+                                              AutomationProperties.Name="Start with Windows"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Start with Windows"/>
+                                        <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,0" Text="Opens quietly in the tray when you sign in."/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,0,1" MinHeight="68" Padding="0,12">
+                                <DockPanel>
+                                    <CheckBox x:Name="SetMinimized" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="24,0,0,0"
+                                              AutomationProperties.Name="Start minimised to tray"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Start minimised to tray"/>
+                                        <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,0" Text="Skip the window and start mirroring in the background."/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,0,1" MinHeight="68" Padding="0,12">
+                                <DockPanel>
+                                    <CheckBox x:Name="SetTray" DockPanel.Dock="Right" Style="{StaticResource Switch}" Margin="24,0,0,0"
+                                              AutomationProperties.Name="Keep running when closed"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Keep running when closed"/>
+                                        <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,0" Text="The close button hides the window and the mirror keeps going."/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border MinHeight="68" Padding="0,12">
+                                <DockPanel>
+                                    <DockPanel DockPanel.Dock="Right" Width="280" Margin="24,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="LatencyVal" DockPanel.Dock="Right" Text="40 ms" MinWidth="48" TextAlignment="Right"
+                                                   Margin="12,0,0,0" Foreground="{DynamicResource Text2Brush}" VerticalAlignment="Center"/>
+                                        <Slider x:Name="LatencySlider" Style="{StaticResource AppSlider}" VerticalAlignment="Center"
+                                                Minimum="20" Maximum="200" SmallChange="10" LargeChange="10" TickFrequency="10" IsSnapToTickEnabled="True"
+                                                AutomationProperties.Name="Soundbar buffer"/>
+                                    </DockPanel>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Soundbar buffer"/>
+                                        <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,0" Text="Lower keeps the soundbar closer to the headset. Raise it if you hear crackles."/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="About BackstageLoop" FontWeight="SemiBold"/>
+                            <TextBlock Margin="0,8,0,0" MaxWidth="720" HorizontalAlignment="Left" TextWrapping="Wrap" Foreground="{DynamicResource Text2Brush}"
+                                       Text="BackstageLoop copies everything playing on your headset to a second playback device with Windows' audio loopback, so you can switch between headset, soundbar or both from the tray. It works with any soundbar, speakers or audio device Windows can play to. Your headset's sound is never changed; the equalizer and volume here apply to the soundbar only."/>
+                            <WrapPanel Margin="0,14,0,0">
+                                <Button x:Name="LinkWebsite" Style="{StaticResource GhostButton}" Content="Website" Margin="0,0,8,0"
+                                        Tag="{x:Static shell:AppLinks.Website}" ToolTip="{x:Static shell:AppLinks.Website}"/>
+                                <Button x:Name="LinkGitHub" Style="{StaticResource GhostButton}" Content="Source code on GitHub" Margin="0,0,8,0"
+                                        Tag="{x:Static shell:AppLinks.GitHub}" ToolTip="{x:Static shell:AppLinks.GitHub}"/>
+                                <Button x:Name="LinkCoffee" Style="{StaticResource GhostButton}" Content="Buy me a coffee"
+                                        Tag="{x:Static shell:AppLinks.Coffee}" ToolTip="{x:Static shell:AppLinks.Coffee}"/>
+                            </WrapPanel>
+                            <TextBlock x:Name="AboutVersion" Style="{StaticResource Hint}" Margin="0,12,0,0" Text="BackstageLoop"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>

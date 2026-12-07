@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BackstageLoop – Switch Between Headset and Soundbar on Windows, or Play Audio on Both (Free)</title>
+<meta name="description" content="BackstageLoop is a free, open-source Windows tray app that switches your sound between headset and soundbar in one click, or plays on both at once. It mirrors audio to any second device with its own 10-band equalizer, without changing Windows sound settings or restarting games.">
+<meta name="keywords" content="switch between headset and soundbar, switch audio output Windows, play audio on two devices Windows, duplicate audio output, mirror audio to second device, audio loopback, headset and speakers at the same time, soundbar equalizer, PC soundbar, USB soundbar, Creative Stage V2 PC, SoundSwitch alternative, Voicemeeter alternative, Listen to this device alternative, Windows 11, Windows 10, open source">
+<meta name="author" content="RedrixTTV">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://redrixttv.github.io/BackstageLoop/">
+<link rel="icon" type="image/png" href="icon.png">
+<meta name="theme-color" content="#181818">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BackstageLoop">
+<meta property="og:title" content="BackstageLoop – Switch between headset and soundbar from the tray">
+<meta property="og:description" content="Headset, both, or soundbar only, in one click. Mirrors your audio to any second device with its own equalizer. Free and open source for Windows.">
+<meta property="og:url" content="https://redrixttv.github.io/BackstageLoop/">
+<meta property="og:image" content="https://redrixttv.github.io/BackstageLoop/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="BackstageLoop's Mirror page in Soundbar only mode, next to the app name and tagline">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BackstageLoop – Switch between headset and soundbar from the tray">
+<meta name="twitter:description" content="Headset, both, or soundbar only, in one click. Mirrors your audio to any second device with its own equalizer. Free and open source for Windows.">
+<meta name="twitter:image" content="https://redrixttv.github.io/BackstageLoop/social-preview.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "BackstageLoop",
+  "alternateName": "Creative Stage Arc",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Audio output switcher",
+  "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+  "softwareVersion": "1.1.0",
+  "description": "Free, open-source Windows tray app that switches sound between a headset and a soundbar, or plays on both, by mirroring the headset's audio to any second playback device with Windows audio loopback. Includes a 10-band equalizer and separate volume for the second device.",
+  "url": "https://redrixttv.github.io/BackstageLoop/",
+  "downloadUrl": "https://github.com/RedrixTTV/BackstageLoop/releases/latest",
+  "screenshot": "https://redrixttv.github.io/BackstageLoop/images/mirror.png",
+  "image": "https://redrixttv.github.io/BackstageLoop/icon.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+  "author": { "@type": "Person", "name": "RedrixTTV", "url": "https://github.com/RedrixTTV" },
+  "codeRepository": "https://github.com/RedrixTTV/BackstageLoop"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is BackstageLoop free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. BackstageLoop is free and open source under the MIT licence." } },
+    { "@type": "Question", "name": "How do I play sound on my headset and soundbar at the same time in Windows?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Keep the headset as the Windows output, pick your soundbar under Send to in BackstageLoop and choose Both. Everything that plays on the headset is copied to the soundbar, with its own volume and equalizer." } },
+    { "@type": "Question", "name": "Which soundbars and speakers work with BackstageLoop?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Any device Windows can play to: USB soundbars and speakers, a second DAC, optical through a DAC, HDMI or monitor audio, and Bluetooth speakers. Common soundbars such as the Creative Stage, Sound Blaster Katana and Razer Leviathan are found automatically." } },
+    { "@type": "Question", "name": "Do I have to restart games when I switch between headset and soundbar?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Games and apps keep playing to the same device; BackstageLoop copies the sound to the soundbar and, in Soundbar only mode, mutes the headset. Nothing changes from the game's point of view." } },
+    { "@type": "Question", "name": "Can I use my soundbar's HDMI ARC port with a PC?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Usually not: an HDMI ARC input expects audio sent back from a TV, which PC graphics cards don't send. Connect the soundbar by USB, optical or analogue instead, and BackstageLoop sends your audio to it." } },
+    { "@type": "Question", "name": "Is BackstageLoop the same as Creative Stage Arc?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Creative Stage Arc was renamed BackstageLoop in version 1.1.0 because it works with any audio device, not just the Creative Stage V2. Installing BackstageLoop removes Creative Stage Arc and keeps your settings." } }
+  ]
+}
+</script>
+
+<style>
+  :root { --bg:#181818; --surface:#232323; --surface2:#2b2b2b; --stroke:rgba(255,255,255,.09); --text:#fff; --text2:#c9c9c9; --text3:#8f8f8f; --accent:#ff8c1a; --accent2:#ffa64d; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; color-scheme:dark; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif; }
+  a { color:var(--accent2); }
+  img { max-width:100%; height:auto; display:block; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  header.top { border-bottom:1px solid var(--stroke); }
+  header.top .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; color:var(--text); text-decoration:none; letter-spacing:-.01em; }
+  .logo img { width:28px; height:28px; }
+  nav a { color:var(--text2); text-decoration:none; margin-left:22px; font-size:15px; }
+  nav a:hover { color:var(--text); }
+  .hero { padding:72px 0 48px; background:radial-gradient(900px 420px at 15% -10%, rgba(255,140,26,.22), transparent 70%); }
+  .hero h1 { font-size:clamp(34px,5vw,54px); line-height:1.1; margin:0 0 18px; letter-spacing:-.02em; }
+  .hero h1 span { color:var(--accent2); }
+  .hero p.lead { font-size:clamp(17px,2vw,20px); color:var(--text2); max-width:740px; margin:0 0 28px; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:8px; font-weight:600; text-decoration:none; font-size:16px; }
+  .btn.primary { background:var(--accent); color:#1c1206; }
+  .btn.primary:hover { background:var(--accent2); }
+  .btn.ghost { border:1px solid var(--stroke); color:var(--text); background:var(--surface); }
+  .btn.ghost:hover { background:var(--surface2); }
+  .meta { color:var(--text3); font-size:14px; }
+  .shot { margin-top:44px; border-radius:12px; border:1px solid var(--stroke); box-shadow:0 30px 80px rgba(0,0,0,.55); overflow:hidden; }
+  section { padding:56px 0; }
+  section h2 { font-size:30px; margin:0 0 10px; letter-spacing:-.01em; }
+  section p.sub { color:var(--text2); margin:0 0 32px; max-width:740px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+  .card { background:var(--surface); border:1px solid var(--stroke); border-radius:10px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--text2); font-size:15px; }
+  .steps { counter-reset:step; display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
+  .steps .card { position:relative; padding-top:52px; }
+  .steps .card::before { counter-increment:step; content:counter(step); position:absolute; top:18px; left:20px; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#1c1206; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center; }
+  .carousel { position:relative; background:var(--surface); border:1px solid var(--stroke); border-radius:12px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+  .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; outline:none; }
+  .track::-webkit-scrollbar { display:none; }
+  .slide { flex:0 0 100%; scroll-snap-align:center; margin:0; border:0; border-radius:0; background:none; }
+  .slide a { display:flex; align-items:center; justify-content:center; aspect-ratio:1400/980; background:#141414; cursor:zoom-in; }
+  .slide img { max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
+  .slide figcaption { padding:14px 20px 16px; }
+  .nav { position:absolute; top:calc(50% - 30px); transform:translateY(-50%); width:48px; height:48px; border-radius:50%; border:1px solid var(--stroke); background:rgba(24,24,24,.85); color:#fff; font-size:30px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0 0 4px; }
+  .nav:hover { background:var(--accent); color:#1c1206; }
+  .nav.prev { left:14px; } .nav.next { right:14px; }
+  .count { position:absolute; top:12px; right:14px; background:rgba(24,24,24,.85); border:1px solid var(--stroke); border-radius:20px; padding:3px 12px; font-size:13px; color:var(--text2); }
+  .thumbs { display:flex; gap:10px; margin-top:14px; overflow-x:auto; padding-bottom:4px; scrollbar-width:thin; scrollbar-color:#3c3c3c transparent; }
+  .thumbs::-webkit-scrollbar { height:8px; }
+  .thumbs::-webkit-scrollbar-thumb { background:#3c3c3c; border-radius:4px; }
+  .thumb { flex:0 0 auto; width:104px; aspect-ratio:1400/980; padding:0; border:2px solid transparent; border-radius:6px; background:#141414; cursor:pointer; overflow:hidden; opacity:.55; }
+  .thumb img { width:100%; height:100%; object-fit:cover; object-position:top left; }
+  .thumb:hover { opacity:.85; } .thumb.on { border-color:var(--accent); opacity:1; }
+  @media (max-width:640px) { .nav { width:38px; height:38px; font-size:24px; } .nav.prev { left:6px; } .nav.next { right:6px; } }
+  figure { margin:0; background:var(--surface); border:1px solid var(--stroke); border-radius:10px; overflow:hidden; }
+  figcaption { padding:12px 16px; color:var(--text2); font-size:14px; }
+  figcaption strong { color:var(--text); display:block; font-size:15px; }
+  table { width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--stroke); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--stroke); vertical-align:top; }
+  th { color:var(--text3); font-weight:600; font-size:14px; }
+  tr:last-child td { border-bottom:0; }
+  td:first-child { font-weight:600; white-space:nowrap; }
+  td:not(:first-child) { color:var(--text2); }
+  details { background:var(--surface); border:1px solid var(--stroke); border-radius:10px; padding:16px 20px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color:var(--text2); margin:10px 0 0; }
+  footer { border-top:1px solid var(--stroke); padding:28px 0 40px; color:var(--text3); font-size:14px; }
+  footer a { color:var(--text2); }
+  @media (max-width:640px) { nav a:not(.keep) { display:none; } .hero { padding-top:44px; } td:first-child { white-space:normal; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./"><img src="icon.png" width="28" height="28" alt="">BackstageLoop</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#faq">FAQ</a>
+      <a href="GUIDE.html">Guide</a>
+      <a class="keep" href="https://github.com/RedrixTTV/BackstageLoop">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Switch between your <span>headset</span> and <span>soundbar</span> from the tray</h1>
+      <p class="lead">BackstageLoop is a free Windows app that moves your sound between headset and soundbar in one click, or plays on both at once, without opening Windows sound settings. It copies everything playing on your headset to any second audio device, so games and apps never have to be restarted, and gives that device its own volume and 10-band equalizer.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/RedrixTTV/BackstageLoop/releases/latest">Download for Windows</a>
+        <a class="btn ghost" href="GUIDE.html">Read the guide</a>
+        <a class="btn ghost" href="https://buymeacoffee.com/redrixgt">Buy me a coffee</a>
+      </div>
+      <div class="meta">Version 1.1.0 · Windows 10 &amp; 11 (64-bit) · Free and open source (MIT) · Installer or portable exe</div>
+      <img class="shot" src="images/soundbar.png" width="1400" height="980" alt="BackstageLoop Mirror page in Soundbar only mode: the headset is muted and everything plays on the soundbar">
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>One switch for every sound on your PC</h2>
+      <p class="sub">Windows only lets each app play to one output. BackstageLoop takes care of the second one, so a single click decides where you hear everything.</p>
+      <div class="grid">
+        <div class="card"><h3>Headset, Both or Soundbar</h3><p>Three modes on the main page and in the tray menu. Switch mid-game, mid-call or mid-song.</p></div>
+        <div class="card"><h3>Any audio device</h3><p>USB soundbars and speakers, a second DAC, optical, HDMI or monitor audio, Bluetooth: anything Windows can play to.</p></div>
+        <div class="card"><h3>No restarts</h3><p>Apps keep playing to the same device, so nothing reconnects, re-buffers or needs restarting when you switch.</p></div>
+        <div class="card"><h3>Soundbar only, safely</h3><p>Mutes the headset while the soundbar plays, and always gives the sound back when you switch, close the app or unplug the soundbar.</p></div>
+        <div class="card"><h3>10-band equalizer</h3><p>Presets for movies, music, voice, games and night, with automatic headroom so boosts never clip. Soundbar only: your headset is untouched.</p></div>
+        <div class="card"><h3>Separate volume</h3><p>The soundbar gets its own volume and mute, independent of the headset and of Windows' volume.</p></div>
+        <div class="card"><h3>Auto-reconnect</h3><p>Unplug the soundbar, sleep the PC or change the Windows output: mirroring picks itself back up.</p></div>
+        <div class="card"><h3>Light on your PC</h3><p>Draws nothing while in the tray, skips all processing when nothing is playing, and waits for Windows to report device changes instead of polling.</p></div>
+        <div class="card"><h3>Private</h3><p>Nothing is recorded to disk or sent anywhere. No account, no telemetry, no administrator rights.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">BackstageLoop uses Windows' own audio loopback, the same mechanism screen recorders use to capture desktop sound.</p>
+      <div class="steps">
+        <div class="card"><h3>Keep your headset as the Windows output</h3><p>Games, browsers and calls play to it as normal.</p></div>
+        <div class="card"><h3>Pick your soundbar</h3><p>Under "Send to". Common soundbars are found by themselves.</p></div>
+        <div class="card"><h3>Choose Both or Soundbar</h3><p>BackstageLoop copies the headset's sound to the soundbar in real time, with your EQ and volume.</p></div>
+        <div class="card"><h3>Switch from the tray</h3><p>Right-click the icon any time: Headset only, Headset + soundbar, or Soundbar only.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <div class="wrap">
+      <h2>Screenshots</h2>
+      <p class="sub">Use the arrows, your keyboard's ← → keys or swipe; click a screenshot to open it full size.</p>
+      <div class="carousel" aria-roledescription="carousel" aria-label="BackstageLoop screenshots">
+        <div class="track" tabindex="0">
+          <figure class="slide"><a href="images/mirror.png" target="_blank" rel="noopener"><img src="images/mirror.png" alt="BackstageLoop Mirror page playing on headset and soundbar together"></a><figcaption><strong>Headset + soundbar</strong>Everything on the headset is copied to the soundbar, with its own volume.</figcaption></figure>
+          <figure class="slide"><a href="images/soundbar.png" target="_blank" rel="noopener"><img src="images/soundbar.png" loading="lazy" alt="BackstageLoop in Soundbar only mode with the headset muted"></a><figcaption><strong>Soundbar only</strong>The headset is muted and everything plays on the soundbar.</figcaption></figure>
+          <figure class="slide"><a href="images/tray.png" target="_blank" rel="noopener"><img src="images/tray.png" loading="lazy" alt="BackstageLoop tray menu with Headset only, Headset + soundbar and Soundbar only"></a><figcaption><strong>Tray menu</strong>Switch outputs without opening the window.</figcaption></figure>
+          <figure class="slide"><a href="images/equalizer.png" target="_blank" rel="noopener"><img src="images/equalizer.png" loading="lazy" alt="BackstageLoop 10-band equalizer with presets"></a><figcaption><strong>Equalizer</strong>Ten bands and seven presets, for the soundbar only.</figcaption></figure>
+          <figure class="slide"><a href="images/settings.png" target="_blank" rel="noopener"><img src="images/settings.png" loading="lazy" alt="BackstageLoop settings: start with Windows, tray and buffer"></a><figcaption><strong>Settings</strong>Start with Windows, keep running in the tray, and the soundbar buffer.</figcaption></figure>
+        </div>
+        <button class="nav prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+        <button class="nav next" type="button" aria-label="Next screenshot">&#8250;</button>
+        <div class="count" aria-live="polite">1 / 5</div>
+      </div>
+      <div class="thumbs">
+        <button class="thumb" type="button" aria-label="Show Headset + soundbar"><img src="images/mirror.png" loading="lazy" alt=""></button>
+        <button class="thumb" type="button" aria-label="Show Soundbar only"><img src="images/soundbar.png" loading="lazy" alt=""></button>
+        <button class="thumb" type="button" aria-label="Show Tray menu"><img src="images/tray.png" loading="lazy" alt=""></button>
+        <button class="thumb" type="button" aria-label="Show Equalizer"><img src="images/equalizer.png" loading="lazy" alt=""></button>
+        <button class="thumb" type="button" aria-label="Show Settings"><img src="images/settings.png" loading="lazy" alt=""></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="devices">
+    <div class="wrap">
+      <h2>Works with</h2>
+      <p class="sub">The headset and the soundbar can be any two playback devices Windows lists in its sound settings.</p>
+      <table>
+        <thead><tr><th>Connection</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>USB</td><td>USB soundbars such as the Creative Stage V2, Sound Blaster Katana and Razer Leviathan; USB speakers; a second USB DAC</td></tr>
+          <tr><td>Analogue or optical</td><td>Speakers on the motherboard's line-out or optical port, or a soundbar through a DAC</td></tr>
+          <tr><td>HDMI / DisplayPort</td><td>A monitor's or TV's built-in speakers, or a receiver fed by the graphics card</td></tr>
+          <tr><td>Bluetooth</td><td>Bluetooth speakers and soundbars (raise the buffer if you hear crackles)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <details><summary>Is BackstageLoop free?</summary><p>Yes. BackstageLoop is free and open source under the MIT licence. If it's useful to you, you can <a href="https://buymeacoffee.com/redrixgt">buy me a coffee</a>.</p></details>
+      <details><summary>How do I play sound on my headset and soundbar at the same time?</summary><p>Keep the headset as the Windows output, pick your soundbar under "Send to" and choose <strong>Both</strong>. Everything that plays on the headset is copied to the soundbar, with its own volume and equalizer.</p></details>
+      <details><summary>Which soundbars and speakers work?</summary><p>Any device Windows can play to: USB soundbars and speakers, a second DAC, optical through a DAC, HDMI or monitor audio, and Bluetooth speakers. Common soundbars are found automatically; anything else you pick from the list.</p></details>
+      <details><summary>Do I have to restart games when I switch?</summary><p>No. Games and apps keep playing to the same device. BackstageLoop copies the sound to the soundbar and, in Soundbar only mode, mutes the headset, so nothing changes from the game's point of view.</p></details>
+      <details><summary>Can I use my soundbar's HDMI ARC port with a PC?</summary><p>Usually not. An HDMI ARC input expects audio sent back from a TV, which PC graphics cards don't send. Connect the soundbar by USB, optical or analogue instead, and BackstageLoop sends your audio to it.</p></details>
+      <details><summary>Is there a delay on the soundbar?</summary><p>The soundbar plays a few tens of milliseconds after the headset. You won't notice it when only one is on. With both on, lower the soundbar buffer in Settings to bring them closer.</p></details>
+      <details><summary>Is BackstageLoop the same as Creative Stage Arc?</summary><p>Yes. Creative Stage Arc was renamed BackstageLoop in version 1.1.0, because it works with any audio device, not just the Creative Stage V2. Installing BackstageLoop removes Creative Stage Arc and keeps your settings.</p></details>
+      <details><summary>Does BackstageLoop collect any data?</summary><p>No. It sends nothing over the network and never records audio to disk. Settings stay on your PC.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://github.com/RedrixTTV/BackstageLoop">Source code on GitHub</a> · <a href="https://github.com/RedrixTTV/BackstageLoop/releases/latest">Download</a> · <a href="GUIDE.html">Guide</a> · <a href="https://github.com/RedrixTTV/BackstageLoop/blob/main/CODE_SIGNING_POLICY.md#privacy">Privacy</a> · <a href="https://buymeacoffee.com/redrixgt">Buy me a coffee</a></p>
+    <p>More free tools by RedrixTTV: <a href="https://redrixttv.github.io/GPU-Clocksmith/">GPU Clocksmith</a> (GPU tuner and FPS overlay) · <a href="https://redrixttv.github.io/UVCMirror/">UVCMirror</a> (capture card mirror).</p>
+    <p>BackstageLoop is free software under the MIT licence. It is not affiliated with or endorsed by Creative, Razer or any other audio brand; product names are used only to describe compatibility.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var c = document.querySelector('.carousel'); if (!c) return;
+  var track = c.querySelector('.track'), slides = track.children, n = slides.length;
+  var count = c.querySelector('.count'), thumbs = document.querySelectorAll('.thumb'), i = 0;
+  function show(k) { i = (k + n) % n; track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); mark(); }
+  function mark() {
+    count.textContent = (i + 1) + ' / ' + n;
+    for (var t = 0; t < thumbs.length; t++) thumbs[t].classList.toggle('on', t === i);
+    if (thumbs[i]) thumbs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  c.querySelector('.prev').onclick = function () { show(i - 1); };
+  c.querySelector('.next').onclick = function () { show(i + 1); };
+  for (var t = 0; t < thumbs.length; t++) (function (t) { thumbs[t].onclick = function () { show(t); }; })(t);
+  var timer;
+  track.addEventListener('scroll', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { var k = Math.round(track.scrollLeft / track.clientWidth); if (k !== i) { i = k; mark(); } }, 80);
+  });
+  document.addEventListener('keydown', function (e) {
+    var r = c.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+  });
+  mark();
+})();
+</script>
+</body>
+</html>

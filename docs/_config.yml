@@ -1,0 +1,23 @@
+# GitHub Pages site for BackstageLoop: https://redrixttv.github.io/BackstageLoop/
+# index.html is the landing page; GUIDE.md is published as GUIDE.html.
+title: BackstageLoop
+description: Free, open-source Windows tray app to switch between headset and soundbar in one click, or play on both - mirrors your audio to any second device with its own equalizer. A simple alternative to switching outputs in Windows sound settings.
+url: https://redrixttv.github.io
+baseurl: /BackstageLoop
+author: RedrixTTV
+lang: en
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+defaults:
+  - scope: { path: "GUIDE.md" }
+    values:
+      title: "BackstageLoop Guide - switch between headset and soundbar, play audio on both, soundbar EQ"
+      description: "Complete guide to BackstageLoop: setting up a soundbar or second audio device, Headset / Both / Soundbar modes, the tray menu, equalizer, settings, upgrading from Creative Stage Arc and troubleshooting."
+      image: /social-preview.png
+  - scope: { path: "googleb42c13587769a7fe.html" }
+    values:
+      sitemap: false

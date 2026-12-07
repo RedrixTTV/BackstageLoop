@@ -1,0 +1,9 @@
+bin/
+obj/
+publish/
+dist/
+.vs/
+*.user
+# Local code-signing command (holds your certificate name)
+sign.local.bat
+__pycache__/

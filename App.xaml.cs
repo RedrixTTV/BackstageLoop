@@ -1,0 +1,67 @@
+using System;
+using System.Linq;
+using System.Threading;
+using System.Windows;
+using BackstageLoop.Shell;
+
+namespace BackstageLoop
+{
+    public partial class App : System.Windows.Application
+    {
+        private const string MutexName = "BackstageLoop.SingleInstance";
+        private const string ShowEventName = "BackstageLoop.ShowWindow";
+
+        private Mutex? instanceMutex;
+        private EventWaitHandle? showEvent;
+
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+
+            // Only one copy may run: two mirrors would both grab the soundbar.
+            instanceMutex = new Mutex(true, MutexName, out bool isFirst);
+            if (!isFirst)
+            {
+                try
+                {
+                    using var existing = EventWaitHandle.OpenExisting(ShowEventName);
+                    existing.Set();
+                }
+                catch { /* the other copy is shutting down */ }
+                Shutdown();
+                return;
+            }
+
+            showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName);
+
+            // Moves settings left by older versions (including Creative Stage Arc, this app's old name) to the
+            // current folder and removes their leftovers, then carries "Start with Windows" over and fixes an
+            // entry that points at an old install.
+            SettingsMigration.Run();
+            StartupRegistration.Repair();
+
+            var settings = AppSettings.Load();
+            bool startHidden = e.Args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase))
+                               || settings.StartMinimized;
+
+            var window = new MainWindow(settings);
+            MainWindow = window;
+            if (!startHidden) window.Show();
+
+            var listener = new Thread(() =>
+            {
+                while (showEvent.WaitOne())
+                    Dispatcher.BeginInvoke(new Action(window.ShowFromTray));
+            })
+            { IsBackground = true, Name = "ShowWindowListener" };
+            listener.Start();
+        }
+
+        protected override void OnExit(ExitEventArgs e)
+        {
+            showEvent?.Dispose();
+            instanceMutex?.Dispose();
+            base.OnExit(e);
+        }
+    }
+}
