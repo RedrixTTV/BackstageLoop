@@ -69,7 +69,7 @@ jobs:
           $dlls = Get-ChildItem check -Recurse -File -Include *.dll | ForEach-Object Name | Sort-Object
           # BackstageLoop itself, NAudio (MIT), the C#/WinRT projection used for notifications (MIT), and the
           # .NET 8 runtime with WPF and Windows Forms (MIT).
-          $known = '^(BackstageLoop|NAudio\..+|Microsoft\.Windows\.SDK\.NET|WinRT\.Runtime|System(\..+)?|Microsoft\..+|mscorlib|netstandard|WindowsBase|Accessibility|PresentationCore|PresentationFramework(\..+)?|PresentationUI|ReachFramework|UIAutomation\w+|DirectWriteForwarder|WindowsFormsIntegration|clrcompression|clretwrc|clrgc|clrgcexp|clrjit|coreclr|hostfxr|hostpolicy|mscordaccore.*|mscordbi|mscorrc|msquic|createdump|D3DCompiler_47_cor3|PenImc_cor3|PresentationNative_cor3|vcruntime140_cor3|wpfgfx_cor3|api-ms-win-.+|ucrtbase)\.dll$'
+          $known = '^(BackstageLoop|NAudio\..+|Microsoft\.Windows\.SDK\.NET|WinRT\.Runtime|System(\..+)?|Microsoft\..+|mscorlib|netstandard|WindowsBase|Accessibility|PresentationCore|PresentationFramework([.-].+)?|PresentationUI|ReachFramework|UIAutomation\w+|DirectWriteForwarder|WindowsFormsIntegration|clrcompression|clretwrc|clrgc|clrgcexp|clrjit|coreclr|hostfxr|hostpolicy|mscordaccore.*|mscordbi|mscorrc|msquic|createdump|D3DCompiler_47_cor3|PenImc_cor3|PresentationNative_cor3|vcruntime140_cor3|wpfgfx_cor3|api-ms-win-.+|ucrtbase)\.dll$'
           "Bundled: $($dlls.Count) DLLs. Outside the .NET runtime's System.* and Microsoft.*:"
           $dlls | Where-Object { $_ -notmatch '^(System|Microsoft)(\.|$)' } | ForEach-Object { "  $_" }
           $unknown = $dlls | Where-Object { $_ -notmatch $known }
